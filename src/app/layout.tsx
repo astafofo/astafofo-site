@@ -9,7 +9,7 @@ const title =
 const description =
   "Discover Astafofo, an independent technology enthusiast exploring software engineering, reverse engineering, C++, Windows internals, binary analysis, and modern computing systems.";
 export const metadata: Metadata = {
-    verification: {
+  verification: {
     google: "TpBVP8bhEGq4l3jzUbj-NVm_KECdGSOl8tTbEtikX1w",
   },
   title,
@@ -20,13 +20,13 @@ export const metadata: Metadata = {
     description,
     url: domain,
     type: "website",
-    images: domain ? [domain + "/chrome.webp"] : [],
+    images: domain ? [domain + "/share.jpg"] : [],
   },
   twitter: {
     card: "summary_large_image",
     title,
     description,
-    images: domain ? [domain + "/chrome.webp"] : [],
+    images: domain ? [domain + "/share.jpg"] : [],
   },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
@@ -42,7 +42,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               name: "Astafofo",
               jobTitle: "Independent Software Developer",
               url: domain,
-              sameAs: [links.GitHub, links["Dev.to"]].filter(Boolean),
+              sameAs: Object.values(links).filter((url) =>
+                url.startsWith("https://"),
+              ),
             }).replace(/</g, "\\u003c"),
           }}
         />

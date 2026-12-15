@@ -1,4 +1,9 @@
 import { domain } from "../config/site";
-export default function sitemap() {
-  return domain ? [{ url: domain }] : [];
+import { work } from "../lib/feed";
+export const revalidate = 3600;
+export default async function sitemap() {
+  return [
+    { url: domain },
+    ...(await work()).map((p) => ({ url: domain + "/projects/" + p.slug })),
+  ];
 }

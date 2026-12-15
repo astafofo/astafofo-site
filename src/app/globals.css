@@ -640,14 +640,6 @@ h1 span {
   margin-top: auto;
   align-self: flex-start;
 }
-.project a:first-of-type:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-.project:has(a + a) a:first-of-type:after {
-  display: none;
-}
 .study {
   position: relative;
   overflow: hidden;
@@ -795,5 +787,202 @@ article:hover > svg {
   .btn:hover svg,
   .row:hover svg {
     transform: none !important;
+  }
+}
+.projectLinks,
+.nextProject {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 12px;
+}
+.projectLinks a,
+.socials a,
+.nextProject a,
+.detail section a {
+  font: 600 15px var(--display);
+  text-decoration: none;
+  transition:
+    color 0.3s,
+    transform 0.3s;
+}
+.projectLinks a:hover,
+.socials a:hover,
+.detail a:not(.btn):hover {
+  color: white;
+  transform: translateX(3px);
+}
+.activity,
+.connection,
+.detailGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  margin-top: 64px;
+}
+.activity > a {
+  padding: 28px 0;
+  border-block: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 25px;
+}
+.activity img {
+  width: min(100%, 420px);
+  height: auto;
+  filter: grayscale(1);
+  border-radius: 6px;
+}
+.counts {
+  display: flex;
+  gap: 12%;
+  font-size: 14px;
+  color: var(--sub);
+}
+.counts strong {
+  display: block;
+  font: 500 clamp(40px, 5vw, 86px) var(--display);
+  color: white;
+  letter-spacing: -0.06em;
+}
+.compose,
+.socials {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px 16px;
+  align-content: start;
+}
+.compose label {
+  font: 500 13px var(--display);
+  color: var(--sub);
+}
+.compose input,
+.compose textarea {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+  background: #131313;
+  color: white;
+  font:
+    400 16px/1.6 "Plus Jakarta Sans Variable",
+    sans-serif;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 7px;
+}
+.compose :is(input, textarea):focus {
+  outline: 1px solid #e4e3e6;
+}
+.wide,
+.socials a:first-child {
+  grid-column: 1/-1;
+}
+.socials {
+  row-gap: 0;
+}
+.socials a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--sub);
+}
+.socials a:first-child {
+  font-size: clamp(19px, 1.7vw, 28px);
+  color: white;
+}
+.hint,
+.compose [role="status"] {
+  font-size: 13px;
+  margin-top: 12px;
+  line-height: 1.6;
+}
+.detail {
+  padding: 52px 0 90px;
+}
+.detailGrid {
+  align-items: center;
+  margin-block: 90px;
+}
+.detail h1 {
+  font-size: clamp(38px, 5.3vw, 90px);
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+.detail .btn {
+  margin-top: 30px;
+}
+.detail section {
+  max-width: 710px;
+  margin-bottom: 80px;
+}
+.detail section h2 {
+  font-size: clamp(30px, 3vw, 46px);
+  margin-bottom: 24px;
+}
+.detail section p {
+  margin-bottom: 22px;
+}
+.nextProject {
+  border-top: 1px solid var(--line);
+  padding-top: 34px;
+}
+.project h3,
+.nextProject a {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 850px) {
+  .connection,
+  .detailGrid,
+  .activity {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    margin-top: 40px;
+  }
+  .detailGrid {
+    margin-bottom: 40px;
+  }
+  .detail .study {
+    margin: 0;
+  }
+  .activity > a {
+    border-bottom: none;
+  }
+  .socials a {
+    font-size: 14px;
+  }
+}
+@media (max-width: 420px) {
+  .compose {
+    grid-template-columns: 1fr;
+  }
+  .socials a {
+    font-size: 13px;
+  }
+  .projectLinks a {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .detailGrid,
+  .detail section {
+    animation: enter 0.55s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+  }
+  .detail section {
+    animation-delay: 0.13s;
+  }
+  .detail .study svg {
+    animation: arrive 0.85s both;
+  }
+  .socials a:hover svg {
+    transform: translate(2px, -2px);
+  }
+  .socials svg {
+    transition: transform 0.25s;
   }
 }

@@ -1,28 +1,14 @@
-# ASTAFOFO
+# Astafofo · Portfolio V3
 
-Use Node.js 24 and npm. Run from the folder containing package.json.
+Next.js App Router with TypeScript, Motion and self-hosted fonts. Use Node 24 and npm ci, then npm run dev. Run npm run build and npm start to check production.
 
-```sh
-npm ci
-npm run dev
-```
+## Publishing
 
-Open http://localhost:3000. Stop development with Ctrl+C before testing the production build.
+Keep the existing GitHub repository connected to Vercel. Push the changed files to main. No new project or required variables. NEXT_PUBLIC_SITE_URL overrides the production origin if it changes. Keep the Google Search Console verification in src/app/layout.tsx.
 
-```sh
-npm run build
-npm start
-```
+## Curation
 
-## Publication
-
-Import this directory from a Git repository into Vercel as a Next.js project. Keep the default output directory and use npm run build. The production domain is picked up automatically from VERCEL_PROJECT_PRODUCTION_URL. Set NEXT_PUBLIC_SITE_URL only to override it with a full HTTPS origin. Redeploy after changing the URL.
-
-## Editing
-
-- src/config/site.ts holds the biography, interests, philosophy and links. Email takes a bare address. Enter full HTTPS URLs for GitHub, Dev.to.
-- src/config/articles.ts accepts an optional url and minutes on each entry. Only verified links should be added. The Dev.to profile controls the article archive button.
-- src/config/projects.ts accepts name, description, stack (list), image (local path starting with / relative to public), alt, github and optional demo. Use 1200 × 630 artwork.
-- src/app/layout.tsx holds share and search copy. The copyright year is generated at build time.
-
-The chrome illustration is included as an optimized WebP. Fonts are bundled locally. No backend or API credentials are required.
+- Projects in src/config/projects.ts are always displayed. For additional original public projects add a description and the GitHub topic astafofo-portfolio. The site scans the 100 most recently updated public repositories, excluding forks and archived repositories from automatic selection. Remove the topic to unlist a new project. The four original project notes follow the configured project order in src/app/projects/[slug]/page.tsx.
+- The latest six DEV articles are fetched from the public API. src/config/articles.ts supplies backup entries and related reading. Keep its original order for project references.
+- Vercel can regenerate pages on visits after one hour. When APIs are unavailable or rate limited, the four configured projects and six configured articles remain available. GitHub counts are hidden without data. LeetCode uses an external stats card with a profile link.
+- Update public accounts and email in src/config/site.ts. The contact form opens a draft in the visitor’s mail app by default. No messages are stored. For optional direct submissions configure NEXT_PUBLIC_FORMSPREE_ID with your own Formspree form ID in Vercel and redeploy. This sends visitor form fields to Formspree.

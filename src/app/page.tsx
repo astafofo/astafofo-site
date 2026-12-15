@@ -23,8 +23,10 @@ import {
   secondary,
   links,
 } from "../config/site";
-import { projects } from "../config/projects";
-import { articles } from "../config/articles";
+import { work, profile, notes } from "../lib/feed";
+import Link from "next/link";
+import { Contact, Activity } from "../components/Connect";
+export const revalidate = 3600;
 import Image from "next/image";
 const icons = [
   CodeXml,
@@ -60,7 +62,12 @@ function Section({
     </section>
   );
 }
-export default function Page() {
+export default async function Page() {
+  const [projects, stats, articles] = await Promise.all([
+    work(),
+    profile(),
+    notes(),
+  ]);
   return (
     <>
       <a className="skip" href="#main">
@@ -157,10 +164,19 @@ export default function Page() {
                   <h3>{p.name}</h3>
                   <p>{p.description}</p>
                   <small>{p.stack.join(" / ")}</small>
-                  <a aria-label={p.name + " on GitHub"} href={p.github}>
-                    GitHub ↗
-                  </a>{" "}
-                  {p.demo && <a href={p.demo}>Live demo ↗</a>}
+                  <div className="projectLinks">
+                    <Link
+                      prefetch={false}
+                      aria-label={"Explore " + p.name}
+                      href={"/projects/" + p.slug}
+                    >
+                      Explore project →
+                    </Link>
+                    <a aria-label={p.name + " on GitHub"} href={p.github}>
+                      GitHub ↗
+                    </a>
+                    {p.demo && <a href={p.demo}>Demo ↗</a>}
+                  </div>
                 </article>
               ))}
             </div>
@@ -171,6 +187,7 @@ export default function Page() {
               <a href="#writings">Explore technical notes ↓</a>
             </div>
           )}
+          <Activity stats={stats} />{" "}
         </Section>
         <Section
           id="writings"
@@ -224,19 +241,16 @@ export default function Page() {
             For technical discussions, collaborations, project inquiries, or
             meaningful conversations about software and technology.
           </p>
-          <div className="flex flex-wrap gap-8 mt-12">
-            {Object.entries(links).map(([k, url]) =>
-              url ? (
-                <a
-                  className="btn"
-                  key={k}
-                  href={k === "Email" ? "mailto:" + url : url}
-                >
-                  {k}
-                  <ArrowUpRight size={18} />
+          <div className="connection">
+            <Contact />
+            <div className="socials">
+              {Object.entries(links).map(([k, url]) => (
+                <a key={k} href={k === "Email" ? "mailto:" + url : url}>
+                  {k === "Email" ? url : k}
+                  <ArrowUpRight size={17} />
                 </a>
-              ) : null,
-            )}
+              ))}
+            </div>
           </div>
         </Section>
       </main>

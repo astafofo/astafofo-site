@@ -1,11 +1,15 @@
 export const domain = (
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL
-    : undefined)
-)?.replace(/\/$/, "");
+  process.env.NEXT_PUBLIC_SITE_URL || "https://astafofo-site.vercel.app"
+).replace(/\/$/, "");
 export const links = {
   Email: "notrealharly@gmail.com",
+  Bluesky: "https://bsky.app/profile/astafofo.bsky.social",
+  GitLab: "https://gitlab.com/astafofo",
+  Codeberg: "https://codeberg.org/astafofo",
+  LeetCode: "https://leetcode.com/u/astafofo/",
+  Hashnode: "https://hashnode.com/@astafofo",
+  "Stack Overflow": "https://stackoverflow.com/users/33380118/astafofo",
+  "Stack Exchange": "https://stackexchange.com/users/47525594/astafofo",
   GitHub: "https://github.com/astafofo",
   "Dev.to": "https://dev.to/astafofo",
 };
