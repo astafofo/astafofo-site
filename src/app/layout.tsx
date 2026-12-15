@@ -9,6 +9,9 @@ const title =
 const description =
   "Discover Astafofo, an independent technology enthusiast exploring software engineering, reverse engineering, C++, Windows internals, binary analysis, and modern computing systems.";
 export const metadata: Metadata = {
+    verification: {
+    google: "TpBVP8bhEGq4l3jzUbj-NVm_KECdGSOl8tTbEtikX1w",
+  },
   title,
   description,
   alternates: { canonical: domain },
