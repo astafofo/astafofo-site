@@ -8,7 +8,7 @@ import { domain, links } from "../config/site";
 const title =
   "Astafofo — Independent Software Developer & Technology Researcher";
 const description =
-  "Discover Astafofo, an independent technology enthusiast exploring software engineering, reverse engineering, C++, Windows internals, binary analysis, and modern computing systems.";
+  "Astafofo is an independent software developer exploring C++, reverse engineering, Windows internals and binary analysis.";
 export const metadata: Metadata = {
   verification: {
     google: "TpBVP8bhEGq4l3jzUbj-NVm_KECdGSOl8tTbEtikX1w",
